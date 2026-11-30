@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <p>ADD LIST OF CARDS FROM DATABASE</p>
+
+</body>
+<ul>
+    {% for card in cards %}
+  <div class="card">
+    <h3>{{ card['name'] }}</h3>
+    <p>Condition: {{ card['condition'] }} | Price: ${{ card['price'] }}</p>
+
+    <img src="{{ url_for('upload_image', card_id=card['id']) }}" alt="{{ card['name'] }}" width="250">
+  </div>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <img src= {{ url_for('static', filename='logo.png') }} class="home-image">
+
+    <a href="{{ url_for('buyer') }}" class="home-link">
+        <span class="home-button">Buyer</span>
+    </a>
+
+    <a href="{{ url_for('seller') }}" class="home-link">
+        <span class="home-button">Seller</span>
+    </a>
+
+</head>
+{% endblock %}
