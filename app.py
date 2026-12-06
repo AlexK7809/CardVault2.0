@@ -1,7 +1,6 @@
-import mimetypes
 
-from flask import Flask, request, render_template, flash, redirect, abort, jsonify, Response
-import json
+
+from flask import Flask, request, render_template,redirect, abort,Response, url_for
 import sqlite3
 from contextlib import closing
 
@@ -22,13 +21,25 @@ def homepage():
 @app.route('/seller')
 def seller():
     return render_template('seller.html')
+
+
+
+
+
+
 @app.route('/buyer')
 def buyer():
     with closing(db_connection()) as conn:
         conn.row_factory = sqlite3.Row
-        cards = conn.execute("SELECT id, name, condition, price FROM cards").fetchall()
+        cards = conn.execute("SELECT id, name, condition, price FROM cards WHERE sold = 0").fetchall()
 
     return render_template('buyer.html', cards=cards)
+
+
+
+
+
+
 
 @app.route('/listcard',methods=["GET","POST"])
 def listcard():
@@ -63,6 +74,21 @@ def upload_image(card_id):
 
     image_bytes, mime_type = row
     return Response(image_bytes, mimetype=mime_type)
+
+@app.route("/buy/<int:card_id>", methods=["POST"])
+def buy_card(card_id):
+    with closing(db_connection()) as conn:
+        result = conn.execute("UPDATE cards SET sold = 1 WHERE id = ? AND sold = 0",(card_id,),)
+        if result.rowcount == 0:
+            abort(409, description="This card is no longer available.")
+        conn.commit()
+    return redirect(url_for("buy_card_confirmation", card_id=card_id))
+
+
+@app.route("/buy/<int:card_id>/sold_confirmation")
+def buy_card_confirmation(card_id):
+
+    return render_template('sold_confirmation.html', card_id=card_id)
 
 if __name__ == '__main__':
     app.run(debug=True)

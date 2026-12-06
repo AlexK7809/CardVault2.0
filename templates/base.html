@@ -2,27 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CardVault</title>
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
-<header>
-    <ul>
-        <li class="logo">
-            <img src= {{ url_for('static', filename='logo.png') }} class="logo-image">
-        </li>
-        <li>CardVault</li>
-        <li><a href="/">Home</a></li>
-        <li><a href="/buyer">Buyer</a></li>
-        <li><a href="/seller">Seller</a></li>
-        <li><a href="/listcard">List</a></li>
-    </ul>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-brand" href="/">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="">
+                <span>CardVault</span>
+            </a>
 
+            <div class="site-links">
+                <a href="/">Home</a>
+                <a href="/buyer">Buy Cards</a>
+                <a href="/listcard">List Cards</a>
+            </div>
+        </nav>
+    </header>
 
-
-    {% block content %}
-    {% endblock %}
-
-</header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
 </html>

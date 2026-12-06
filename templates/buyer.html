@@ -1,20 +1,18 @@
 {% extends 'base.html' %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-</head>
-<body>
-    <p>ADD LIST OF CARDS FROM DATABASE</p>
-
-</body>
-<ul>
+<ul class="card-list">
     {% for card in cards %}
-  <div class="card">
-    <h3>{{ card['name'] }}</h3>
-    <p>Condition: {{ card['condition'] }} | Price: ${{ card['price'] }}</p>
+        <li class="card">
+            <h3>{{ card['name'] }}</h3>
+            <p>Condition: {{ card['condition'] }} | Price: ${{ card['price'] }}</p>
 
-    <img src="{{ url_for('upload_image', card_id=card['id']) }}" alt="{{ card['name'] }}" width="250">
-  </div>
-{% endfor %}
+            <img src="{{ url_for('upload_image', card_id=card['id']) }}" width="250">
+
+            <form method="post" action="{{ url_for('buy_card', card_id=card['id']) }}">
+                <button type="submit" class="main-button">Buy Card</button>
+            </form>
+        </li>
+    {% endfor %}
 </ul>
 {% endblock %}

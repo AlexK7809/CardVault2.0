@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Card Sold</h1>
+
+    <p>
+        <img
+            src="{{ url_for('upload_image', card_id=card_id) }}" width="250">
+    </p>
+
+    <a class="main-button" href="{{ url_for('buyer') }}">
+        Back to Buy Cards
+    </a>
+{% endblock %}
